@@ -6,7 +6,8 @@ import requests
 import database
 from PIL import Image, ImageDraw, ImageTk
 
-SERVER = "http://vcm-52544.vm.duke.edu:5000"
+# SERVER = "http://vcm-52544.vm.duke.edu:5000"
+SERVER = "http://3.148.208.94:5000"
 big_font = ("arial", 24)
 base_font = ("arial", 16)
 combo_font = ("arial", 12)

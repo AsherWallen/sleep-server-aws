@@ -21,7 +21,8 @@ matplotlib.use("Agg")  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from breath_analysis import analyze_cpap_file
 
-SERVER_URL = "http://vcm-52544.vm.duke.edu:5000"
+# SERVER_URL = "http://vcm-52544.vm.duke.edu:5000"
+SERVER_URL = "http://3.148.208.94:5000"
 
 
 def validate_pressure(pressure_str):
