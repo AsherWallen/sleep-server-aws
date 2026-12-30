@@ -1,0 +1,12 @@
+pytest
+pytest-pycodestyle
+pytest-cov
+flask
+pymongo
+requests
+numpy
+scipy
+matplotlib
+Pillow
+scikit-learn
+pandas
