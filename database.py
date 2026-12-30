@@ -47,11 +47,10 @@ import os
 from pymongo import MongoClient
 from datetime import datetime
 
-URI = os.environ.get(
-    "MONGO_URI",
-    "mongodb+srv://asherwallen:bme547@cluster0.hq8onht.mongodb.net/"
-    "?appName=Cluster0"
-)
+from dotenv import load_dotenv
+load_dotenv()
+
+URI = os.environ.get("MONGO_URI")
 
 client = None
 database = None
@@ -68,13 +67,20 @@ def make_connection(uri=URI):
 
     Args:
         uri (str): MongoDB connection string. Defaults to the Atlas
-            URI defined in the MONGO_URI environment variable or
-            the hardcoded fallback.
+            URI defined in the MONGO_URI environment variable, without
+            a hardcoded fallback.
 
     Returns:
         None
+    
+    Raises:
+        RuntimeError: If no connection string is set.
     """
     global client, database, patient_collection
+
+    if uri is None:
+        raise RuntimeError(
+            "MONGO_URI is not set. Add it to .env or the environment.")
 
     client = MongoClient(uri)
     client.admin.command({"ping": 1})
